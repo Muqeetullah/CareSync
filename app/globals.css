@@ -1,0 +1,444 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* ========================================== TAILWIND STYLES */
+@layer base {
+  :root {
+    color-scheme: dark;
+  }
+
+  * {
+    @apply border-dark-500;
+  }
+
+  html {
+    @apply scroll-smooth;
+  }
+
+  body {
+    @apply min-h-screen bg-dark-300 text-slate-50;
+    background-image: radial-gradient(
+        circle at top left,
+        rgba(74, 222, 128, 0.18),
+        transparent 28%
+      ),
+      radial-gradient(
+        circle at top right,
+        rgba(125, 211, 252, 0.16),
+        transparent 24%
+      ),
+      linear-gradient(180deg, #071412 0%, #0b1114 45%, #11181d 100%);
+  }
+
+  .remove-scrollbar::-webkit-scrollbar {
+    width: 0;
+    height: 0;
+  }
+
+  .remove-scrollbar::-webkit-scrollbar-track,
+  .remove-scrollbar::-webkit-scrollbar-thumb,
+  .remove-scrollbar::-webkit-scrollbar-thumb:hover {
+    background: transparent;
+  }
+}
+
+@layer utilities {
+  .sidebar {
+    @apply remove-scrollbar w-full max-w-72 flex-col overflow-auto border-r border-white/10 bg-black/20 px-7 py-10 backdrop-blur-xl;
+  }
+
+  .left-sidebar {
+    @apply hidden lg:flex;
+  }
+
+  .right-sidebar {
+    @apply hidden xl:flex;
+  }
+
+  .clip-text {
+    @apply bg-clip-text text-transparent;
+  }
+
+  .bg-image {
+    background: linear-gradient(
+        135deg,
+        rgba(10, 20, 17, 0.72),
+        rgba(7, 12, 16, 0.88)
+      ),
+      radial-gradient(circle at top, rgba(74, 222, 128, 0.18), transparent 42%);
+  }
+
+  .header {
+    @apply text-32-bold md:text-36-bold tracking-tight text-white;
+  }
+
+  .sub-header {
+    @apply text-18-bold md:text-24-bold tracking-tight text-white;
+  }
+
+  .container {
+    @apply relative flex-1 overflow-y-auto px-5 md:px-8 xl:px-12;
+  }
+
+  .sub-container {
+    @apply mx-auto flex size-full flex-col py-8 md:py-10;
+  }
+
+  .side-img {
+    @apply hidden h-full w-full object-cover lg:block;
+  }
+
+  .copyright {
+    @apply text-14-regular text-center text-slate-400 xl:text-left;
+  }
+
+  .page-shell {
+    @apply relative isolate min-h-screen overflow-hidden;
+  }
+
+  .page-shell::before {
+    content: "";
+    @apply pointer-events-none absolute inset-x-0 top-0 h-72 bg-[radial-gradient(circle_at_top,rgba(255,255,255,0.08),transparent_60%)];
+  }
+
+  .page-grid {
+    @apply mx-auto grid min-h-screen w-full max-w-[1600px] gap-6 p-4 md:p-6 xl:grid-cols-[minmax(0,1.15fr)_420px];
+  }
+
+  .page-panel {
+    @apply relative overflow-hidden rounded-[32px] border border-white/10 bg-white/5 shadow-[0_30px_80px_rgba(0,0,0,0.35)] backdrop-blur-2xl;
+  }
+
+  .form-panel {
+    @apply page-panel flex flex-col;
+    background: linear-gradient(
+        180deg,
+        rgba(255, 255, 255, 0.06),
+        rgba(255, 255, 255, 0.025)
+      ),
+      linear-gradient(145deg, rgba(14, 24, 28, 0.92), rgba(12, 18, 22, 0.78));
+  }
+
+  .visual-panel {
+    @apply page-panel hidden xl:flex;
+    background: linear-gradient(
+        180deg,
+        rgba(7, 19, 20, 0.4),
+        rgba(7, 12, 16, 0.88)
+      ),
+      radial-gradient(circle at top, rgba(74, 222, 128, 0.2), transparent 35%);
+  }
+
+  .hero-badge {
+    @apply inline-flex w-fit items-center gap-2 rounded-full border border-white/10 bg-white/[0.08] px-4 py-2 text-xs font-semibold uppercase tracking-[0.22em] text-emerald-200;
+  }
+
+  .glass-card {
+    @apply rounded-[28px] border border-white/10 bg-white/[0.04] shadow-[inset_0_1px_0_rgba(255,255,255,0.06)];
+  }
+
+  .info-card {
+    @apply glass-card p-5 md:p-6;
+  }
+
+  .section-card {
+    @apply glass-card space-y-6 p-6 md:p-8;
+  }
+
+  .metric-row {
+    @apply grid gap-3 sm:grid-cols-3;
+  }
+
+  .metric-card {
+    @apply rounded-2xl border border-white/10 bg-black/20 p-4;
+  }
+
+  .metric-label {
+    @apply text-xs font-medium uppercase tracking-[0.18em] text-slate-400;
+  }
+
+  .metric-value {
+    @apply mt-2 text-xl font-semibold text-white;
+  }
+
+  .success-img {
+    @apply mx-auto flex min-h-screen w-full max-w-5xl flex-col items-center justify-center gap-8 px-4 py-10 md:px-6;
+  }
+
+  .request-details {
+    @apply glass-card flex w-full flex-col items-start gap-5 px-6 py-5 text-slate-200 md:w-auto md:flex-row md:items-center;
+  }
+
+  .admin-header {
+    @apply sticky top-4 z-20 mx-4 flex min-h-[76px] items-center justify-between gap-4 rounded-[28px] border border-emerald-300/10 px-5 py-4 shadow-[0_20px_60px_rgba(0,0,0,0.3)] backdrop-blur-2xl md:mx-6 md:min-h-[84px] md:px-7;
+    background: linear-gradient(
+        135deg,
+        rgba(16, 34, 31, 0.92),
+        rgba(8, 15, 20, 0.92)
+      ),
+      radial-gradient(circle at left, rgba(52, 211, 153, 0.12), transparent 28%);
+  }
+
+  .admin-main {
+    @apply mx-auto flex w-full max-w-7xl flex-col gap-8 px-4 pb-12 md:px-6;
+  }
+
+  .admin-hero {
+    @apply grid gap-5 rounded-[32px] border border-white/10 bg-[linear-gradient(135deg,rgba(19,38,31,0.9),rgba(10,17,22,0.84))] p-6 shadow-[0_30px_80px_rgba(0,0,0,0.32)] md:p-8 xl:grid-cols-[minmax(0,1fr)_320px];
+  }
+
+  .admin-stat {
+    @apply grid w-full gap-4 md:grid-cols-3;
+  }
+
+  .radio-group {
+    @apply flex h-full flex-1 items-center gap-3 rounded-2xl border border-white/10 bg-black/20 px-4 py-3 text-slate-200 transition hover:border-emerald-400/40 hover:bg-black/30;
+  }
+
+  .checkbox-label {
+    @apply cursor-pointer text-sm font-medium leading-6 text-slate-300 peer-disabled:cursor-not-allowed peer-disabled:opacity-70;
+  }
+
+  .file-upload {
+    @apply flex min-h-56 cursor-pointer flex-col items-center justify-center gap-4 rounded-[24px] border border-dashed border-white/15 bg-black/20 p-6 text-center transition hover:border-emerald-400/40 hover:bg-black/30;
+  }
+
+  .file-upload_label {
+    @apply flex flex-col justify-center gap-2 text-center text-slate-400;
+  }
+
+  .stat-card {
+    @apply relative flex min-h-[188px] flex-1 flex-col justify-between gap-6 overflow-hidden rounded-[28px] border border-white/10 p-6 shadow-[0_30px_60px_rgba(0,0,0,0.24)];
+  }
+
+  .status-badge {
+    @apply inline-flex w-fit items-center gap-2 rounded-full border px-3.5 py-2;
+  }
+
+  .data-table {
+    @apply overflow-hidden rounded-[30px] border border-white/10 bg-[#081015]/85 shadow-[0_26px_70px_rgba(0,0,0,0.28)] backdrop-blur-xl;
+  }
+
+  .table-actions {
+    @apply flex w-full items-center justify-between border-t border-white/10 px-4 py-4 md:px-6;
+  }
+
+  .table-summary {
+    @apply text-sm text-slate-400;
+  }
+
+  .flex-center {
+    @apply flex items-center justify-center;
+  }
+
+  .flex-between {
+    @apply flex items-center justify-between;
+  }
+
+  .text-36-bold {
+    @apply text-[36px] font-bold leading-[42px];
+  }
+
+  .text-24-bold {
+    @apply text-[24px] font-bold leading-[30px];
+  }
+
+  .text-32-bold {
+    @apply text-[32px] font-bold leading-[38px];
+  }
+
+  .text-18-bold {
+    @apply text-[18px] font-bold leading-[24px];
+  }
+
+  .text-16-semibold {
+    @apply text-[16px] font-semibold leading-[22px];
+  }
+
+  .text-16-regular {
+    @apply text-[16px] font-normal leading-[24px];
+  }
+
+  .text-14-medium {
+    @apply text-[14px] font-medium leading-[20px];
+  }
+
+  .text-14-regular {
+    @apply text-[14px] font-normal leading-[20px];
+  }
+
+  .text-12-regular {
+    @apply text-[12px] font-normal leading-[16px];
+  }
+
+  .text-12-semibold {
+    @apply text-[12px] font-semibold leading-[16px];
+  }
+
+  .shad-primary-btn {
+    @apply h-12 rounded-2xl border border-emerald-300/30 bg-gradient-to-r from-emerald-400 via-emerald-500 to-cyan-400 px-5 text-sm font-semibold text-slate-950 shadow-[0_18px_40px_rgba(16,185,129,0.24)] transition hover:brightness-105 !important;
+  }
+
+  .shad-danger-btn {
+    @apply h-12 rounded-2xl border border-red-300/20 bg-gradient-to-r from-red-500 to-orange-400 px-5 text-sm font-semibold text-white shadow-[0_18px_40px_rgba(239,68,68,0.2)] transition hover:brightness-105 !important;
+  }
+
+  .shad-gray-btn {
+    @apply h-10 rounded-2xl border border-white/10 bg-white/[0.04] text-white transition hover:bg-white/[0.08] !important;
+  }
+
+  .shad-input-label {
+    @apply mb-2 block text-xs font-semibold uppercase tracking-[0.18em] text-slate-400 !important;
+  }
+
+  .shad-input {
+    @apply h-12 border-0 bg-transparent px-4 text-[15px] text-white placeholder:text-slate-500 focus-visible:ring-0 focus-visible:ring-offset-0 !important;
+  }
+
+  .shad-input-icon {
+    @apply h-12 border-0 bg-transparent text-[15px] text-white placeholder:text-slate-500 focus-visible:ring-0 focus-visible:ring-offset-0 !important;
+  }
+
+  .shad-textArea {
+    @apply min-h-[132px] rounded-[24px] border border-white/10 bg-black/20 px-4 py-3 text-[15px] text-white placeholder:text-slate-500 focus-visible:border-emerald-300/30 focus-visible:ring-0 focus-visible:ring-offset-0 !important;
+  }
+
+  .shad-combobox-item {
+    @apply data-[disabled=true]:pointer-events-none data-[disabled=true]:opacity-50 !important;
+  }
+
+  .shad-combobox-trigger {
+    @apply h-11 !important;
+  }
+
+  .shad-select-trigger {
+    @apply h-12 rounded-2xl border border-white/10 bg-black/20 px-4 text-[15px] text-white placeholder:text-slate-500 focus:ring-0 focus:ring-offset-0 !important;
+  }
+
+  .shad-select-content {
+    @apply rounded-2xl border-white/10 bg-[#0f181d]/95 text-white backdrop-blur-2xl !important;
+  }
+
+  .shad-dialog {
+    @apply rounded-[28px] border border-white/10 bg-[#0b1318]/95 p-6 shadow-[0_30px_80px_rgba(0,0,0,0.45)] !important;
+  }
+
+  .shad-dialog button {
+    @apply focus:ring-0 focus:ring-offset-0 focus-visible:border-none focus-visible:outline-none focus-visible:ring-transparent focus-visible:ring-offset-0 !important;
+  }
+
+  .shad-error {
+    @apply text-sm text-red-300 !important;
+  }
+
+  .shad-table {
+    @apply overflow-hidden !important;
+  }
+
+  .shad-table-row-header {
+    @apply border-b border-white/10 bg-white/[0.03] text-slate-300 hover:bg-transparent !important;
+  }
+
+  .shad-table-row {
+    @apply border-b border-white/5 text-slate-200 transition hover:bg-white/[0.03] !important;
+  }
+
+  .shad-otp {
+    @apply flex w-full justify-between !important;
+  }
+
+  .shad-otp-slot {
+    @apply text-36-bold flex size-16 justify-center gap-4 rounded-2xl border border-white/10 bg-black/20 !important;
+  }
+
+  .shad-alert-dialog {
+    @apply space-y-5 rounded-[28px] border border-white/10 bg-[#0c151a] outline-none !important;
+  }
+
+  .shad-sheet-content button {
+    @apply top-2 focus:ring-0 focus:ring-offset-0 focus-visible:border-none focus-visible:outline-none focus-visible:ring-transparent focus-visible:ring-offset-0 !important;
+  }
+
+  .input-phone {
+    @apply mt-2 h-12 rounded-2xl border border-white/10 bg-black/20 px-4 text-sm text-white placeholder:text-slate-500 !important;
+  }
+
+  .date-picker {
+    @apply h-12 w-full overflow-hidden rounded-2xl border-transparent px-3 text-[15px] font-medium text-white outline-none placeholder:text-slate-500 !important;
+  }
+}
+
+/* =====  REACT-DATEPICKER OVERRIDES */
+.react-datepicker-wrapper.date-picker {
+  display: flex;
+  align-items: center;
+}
+
+.react-datepicker,
+.react-datepicker__time,
+.react-datepicker__header,
+.react-datepicker__current-month,
+.react-datepicker__day-name,
+.react-datepicker__day,
+.react-datepicker-time__header {
+  background-color: #0f181d !important;
+  border-color: rgba(255, 255, 255, 0.08) !important;
+  color: #d9e2ec !important;
+}
+
+.react-datepicker__current-month,
+.react-datepicker__day-name,
+.react-datepicker-time__header {
+  color: #ffffff !important;
+}
+
+.react-datepicker__triangle {
+  fill: #0f181d !important;
+  color: #0f181d !important;
+  stroke: #0f181d !important;
+}
+
+.react-datepicker__time-list-item:hover {
+  background-color: rgba(255, 255, 255, 0.08) !important;
+}
+
+.react-datepicker__input-container input {
+  width: 100%;
+  background: transparent !important;
+  outline: none;
+}
+
+.react-datepicker__day--selected {
+  background-color: #34d399 !important;
+  color: #071412 !important;
+  border-radius: 9999px;
+}
+
+.react-datepicker__time-list-item--selected {
+  background-color: #34d399 !important;
+  color: #071412 !important;
+}
+
+.react-datepicker__time-container {
+  border-left: 1px solid rgba(255, 255, 255, 0.08) !important;
+}
+
+.react-datepicker__time-list-item {
+  display: flex !important;
+  align-items: center !important;
+}
+
+/* =====  REACT PHONE NUMBER INPUT OVERRIDES */
+.PhoneInputInput {
+  margin-left: 6px;
+  background: transparent;
+  font-size: 14px;
+  font-weight: 500;
+  color: #ffffff;
+  outline: none;
+}
+
+.PhoneInputInput::placeholder {
+  color: #64748b;
+}
