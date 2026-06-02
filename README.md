@@ -1,66 +1,57 @@
 # CareSync
 
-CareSync is a patient registration and appointment management app built with Next.js, TypeScript, Tailwind CSS, and Appwrite. Patients can create an account, complete their registration details, request appointments, and view a success confirmation flow, while admins can review, schedule, and cancel appointments from a dashboard.
+CareSync is a healthcare appointment management app built with Next.js, TypeScript, Tailwind CSS, shadcn/ui, and Appwrite. It lets patients create an account, complete medical registration, upload identification documents, request appointments, and receive appointment status updates. Admins can review, schedule, and cancel appointments from a dashboard.
 
-## Overview
+## Features
 
-This project uses the Next.js App Router and Appwrite server SDK to handle:
-
-- Patient account creation
-- Patient registration with profile and identification upload
-- Appointment requests
-- Admin appointment management
+- Patient account creation through Appwrite Users
+- Patient profile and medical information registration
+- Identification document upload through Appwrite Storage
+- Appointment request flow with success confirmation
+- Admin dashboard with total, scheduled, pending, and cancelled appointment counts
+- Appointment scheduling and cancellation workflows
 - SMS notifications through Appwrite Messaging
+- Form validation with React Hook Form and Zod
+- Responsive UI built with Tailwind CSS and shadcn/ui components
 
 ## Tech Stack
 
-- Next.js 14
+- Next.js 14 App Router
 - React 18
 - TypeScript
 - Tailwind CSS
-- shadcn/ui
+- shadcn/ui and Radix UI
 - Appwrite
 - React Hook Form
 - Zod
 - TanStack Table
 
-## Main Flows
+## Routes
 
-### Patient flow
+| Route | Description |
+| --- | --- |
+| `/` | Patient onboarding and account creation |
+| `/?admin=true` | Opens the admin passkey modal |
+| `/patients/[userId]/register` | Patient registration form |
+| `/patients/[userId]/new-appointment` | Appointment request form |
+| `/patients/[userId]/new-appointment/success` | Appointment submission confirmation |
+| `/admin` | Appointment management dashboard |
 
-1. A patient starts on `/`
-2. After account creation, they continue to `/patients/[userId]/register`
-3. Once registered, they can request an appointment at `/patients/[userId]/new-appointment`
-4. After submission, they land on `/patients/[userId]/new-appointment/success`
+## Getting Started
 
-### Admin flow
+### Prerequisites
 
-1. From the home page, open `/?admin=true`
-2. Enter the admin passkey
-3. Review all appointments in `/admin`
-4. Schedule or cancel appointments from the dashboard
+- Node.js 18 or newer
+- npm
+- An Appwrite project with Users, Databases, Storage, and Messaging configured
 
-## Project Structure
+### Installation
 
-```text
-app/
-  admin/
-  patients/[userId]/register/
-  patients/[userId]/new-appointment/
-components/
-  forms/
-  table/
-  ui/
-lib/
-  actions/
-  appwrite.config.ts
-  validation.ts
-constants/
-public/
-types/
+Install dependencies:
+
+```bash
+npm install
 ```
-
-## Environment Variables
 
 Create a `.env.local` file in the project root:
 
@@ -73,68 +64,84 @@ PATIENT_COLLECTION_ID=
 DOCTOR_COLLECTION_ID=
 APPOINTMENT_COLLECTION_ID=
 NEXT_PUBLIC_BUCKET_ID=
-
 NEXT_PUBLIC_ADMIN_PASSKEY=111111
 ```
 
-Notes:
-
-- `DOCTOR_COLLECTION_ID` is expected by the app config even if doctor data is currently also defined in local constants.
-- `API_KEY` must be a server API key with access to the Appwrite services used by this app.
-- SMS delivery depends on your Appwrite Messaging setup being configured correctly in Appwrite.
-
-## Local Development
-
-### Prerequisites
-
-- Node.js 18 or newer
-- npm
-- An Appwrite project with the required database, collections, bucket, and messaging configuration
-
-### Install
-
-```bash
-npm install
-```
-
-### Run the app
+Start the development server:
 
 ```bash
 npm run dev
 ```
 
-Open [http://localhost:3000](http://localhost:3000).
+Open [http://localhost:3000](http://localhost:3000) in your browser.
 
 ## Available Scripts
 
-- `npm run dev` - start the local development server
-- `npm run build` - create a production build
-- `npm run start` - start the production server
-- `npm run lint` - run the lint script configured in `package.json`
+| Command | Description |
+| --- | --- |
+| `npm run dev` | Start the local development server |
+| `npm run build` | Create a production build |
+| `npm run start` | Start the production server |
+| `npm run lint` | Run the Next.js lint command |
 
-## Appwrite Setup Notes
+## Appwrite Setup
 
-To run the app successfully, make sure your Appwrite project includes:
+The server Appwrite client is configured in `lib/appwrite.config.ts`. To run the app, your Appwrite project should include:
 
-- A database for patients and appointments
-- A patient collection
-- An appointment collection
+- A database for patient and appointment data
+- A patient collection matching the registration fields
+- An appointment collection matching the appointment fields
 - A storage bucket for uploaded identification documents
-- Messaging/SMS configuration if you want appointment notifications
+- Messaging/SMS configuration for appointment notifications
+- A server API key with permission to access Users, Databases, Storage, and Messaging
 
-The server-side Appwrite client is configured in [lib/appwrite.config.ts](/Users/muqeetworkstation/Documents/GitHub/CareSync/lib/appwrite.config.ts).
+The doctor list is currently defined locally in `constants/index.ts`. `DOCTOR_COLLECTION_ID` is still read from the environment because it is part of the Appwrite config.
+
+## Project Structure
+
+```text
+app/
+  admin/
+  patients/[userId]/
+components/
+  forms/
+  table/
+  ui/
+constants/
+lib/
+  actions/
+  appwrite.config.ts
+  validation.ts
+public/
+  assets/
+types/
+```
 
 ## Key Files
 
-- [app/page.tsx](/Users/muqeetworkstation/Documents/GitHub/CareSync/app/page.tsx) - landing page and admin entry
-- [app/admin/page.tsx](/Users/muqeetworkstation/Documents/GitHub/CareSync/app/admin/page.tsx) - admin dashboard
-- [components/forms/RegisterForm.tsx](/Users/muqeetworkstation/Documents/GitHub/CareSync/components/forms/RegisterForm.tsx) - patient registration form
-- [components/forms/AppointmentForm.tsx](/Users/muqeetworkstation/Documents/GitHub/CareSync/components/forms/AppointmentForm.tsx) - create, schedule, and cancel appointment form logic
-- [lib/actions/patient.actions.ts](/Users/muqeetworkstation/Documents/GitHub/CareSync/lib/actions/patient.actions.ts) - patient and user actions
-- [lib/actions/appointment.actions.ts](/Users/muqeetworkstation/Documents/GitHub/CareSync/lib/actions/appointment.actions.ts) - appointment actions and SMS notifications
+- `app/page.tsx` - patient onboarding and admin entry point
+- `app/admin/page.tsx` - admin dashboard
+- `components/forms/PatientForm.tsx` - initial patient account form
+- `components/forms/RegisterForm.tsx` - patient registration form
+- `components/forms/AppointmentForm.tsx` - appointment creation, scheduling, and cancellation form
+- `lib/actions/patient.actions.ts` - Appwrite user and patient actions
+- `lib/actions/appointment.actions.ts` - appointment actions and SMS notification logic
+- `lib/validation.ts` - Zod form validation schemas
+- `constants/index.ts` - static options for doctors, genders, IDs, and statuses
+
+## Deployment
+
+Before deploying, add the same environment variables from `.env.local` to your hosting provider. The app is designed for platforms that support Next.js server actions, such as Vercel.
+
+Build locally to verify the production bundle:
+
+```bash
+npm run build
+```
 
 ## Notes
 
-- Admin access is gated on the client with `NEXT_PUBLIC_ADMIN_PASSKEY`.
+- Admin access is controlled by `NEXT_PUBLIC_ADMIN_PASSKEY`.
+- Because the admin passkey is public client-side configuration, use it only as a lightweight demo gate unless you add stronger authentication.
 - Uploaded identification files are stored in Appwrite Storage.
-- Appointment counts on the admin dashboard are derived from appointment status values.
+- Appointment status values are expected to be `scheduled`, `pending`, or `cancelled`.
